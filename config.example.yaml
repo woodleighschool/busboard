@@ -1,0 +1,34 @@
+title: Bus services
+subtitle: Central Interchange
+boarding_label: Bay
+
+busminder:
+  # Replace with your public BusMinder map group.
+  group: 00000000-0000-0000-0000-000000000000
+  # Allow more than the interval between GPS reports, including while parked.
+  # stale_after: 45s
+
+collection_point:
+  latitude: -37.8183
+  longitude: 144.9671
+
+# Optional. Pause tracking outside these hours in the server's TZ.
+# service_window:
+#   opens: "15:00"
+#   closes: "18:00"
+#   days: [mon, tue, wed, thu, fri]
+
+# One row per expected BusMinder trip, in display order.
+services:
+  - name: Northgate
+    trip_id: 101
+    boarding_point: A
+    scheduled_departure: "15:25"
+    departure_stop_id: 201
+  - name: Riverside
+    qualifier: via Hillcrest
+    route: "22"
+    trip_id: 102
+    boarding_point: B
+  - name: Westfield shuttle
+    trip_id: 103

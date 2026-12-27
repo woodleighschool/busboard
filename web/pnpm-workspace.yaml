@@ -1,0 +1,4 @@
+packages: []
+
+overrides:
+  "@hey-api/json-schema-ref-parser>js-yaml": "^5.4.1"

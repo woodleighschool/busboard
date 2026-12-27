@@ -1,0 +1,14 @@
+{
+  "printWidth": 100,
+  "sortImports": {
+    "internalPattern": ["@components/", "@lib/"],
+  },
+  "ignorePatterns": [
+    "dist/**",
+    "pnpm-lock.yaml",
+    "openapi.yaml",
+    "src/components/ui/**",
+    "src/lib/api-client/**",
+    "src/routeTree.gen.ts",
+  ],
+}

@@ -1,0 +1,586 @@
+@import "tailwindcss";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/inter/wght.css";
+
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:not(:where([data-theme="light"], [data-theme="light"] *)) {
+      @slot;
+    }
+  }
+}
+
+:root {
+  color-scheme: light dark;
+  font-family: "Inter Variable", system-ui, sans-serif;
+  font-synthesis: none;
+  --radius: 0.625rem;
+}
+
+.board-shell {
+  color-scheme: light;
+  --background: var(--color-zinc-50);
+  --foreground: var(--color-zinc-950);
+  --card: white;
+  --card-foreground: var(--foreground);
+  --primary: var(--color-zinc-900);
+  --primary-foreground: var(--color-zinc-50);
+  --secondary: var(--color-zinc-200);
+  --secondary-foreground: var(--color-zinc-900);
+  --muted: var(--color-zinc-100);
+  --muted-foreground: var(--color-zinc-600);
+  --accent: var(--muted);
+  --accent-foreground: var(--foreground);
+  --border: var(--color-zinc-300);
+  --ring: var(--foreground);
+  --destructive: #963c24;
+
+  --arrived: #146536;
+  --approaching: #805004;
+  --warning: var(--destructive);
+  --page-gutter: clamp(1rem, 3.1vw, 4.5rem);
+  --cell-gutter: clamp(0.7rem, 1.65vw, 2rem);
+
+  @variant dark {
+    color-scheme: dark;
+
+    --background: var(--color-zinc-950);
+    --foreground: var(--color-zinc-50);
+    --card: var(--color-zinc-900);
+    --primary: var(--color-zinc-50);
+    --primary-foreground: var(--color-zinc-900);
+    --secondary: var(--color-zinc-800);
+    --secondary-foreground: var(--color-zinc-50);
+    --muted: var(--color-zinc-800);
+    --muted-foreground: var(--color-zinc-400);
+    --border: var(--color-zinc-700);
+    --destructive: #f1a88f;
+
+    --arrived: #81dca0;
+    --approaching: #f1c46a;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+.board-shell {
+  min-height: 100vh;
+  padding-inline: var(--page-gutter);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.board-header {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(1rem, 2vw, 2rem);
+  padding-block: clamp(0.9rem, 1.9vh, 1.5rem);
+}
+
+.board-heading {
+  min-width: 0;
+}
+
+.board-identity {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: clamp(0.55rem, 1.25vw, 1.5rem);
+}
+
+.bus-mark {
+  display: grid;
+  flex: none;
+  width: clamp(2rem, 5.5vw, 5.1rem);
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: var(--radius-lg);
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.bus-mark svg {
+  width: 62%;
+  height: auto;
+}
+
+.board-heading h1 {
+  font-size: clamp(1.7rem, 3.65vw, 4.4rem);
+  font-weight: 650;
+  letter-spacing: -0.047em;
+  line-height: 1.03;
+  overflow-wrap: anywhere;
+}
+
+.board-heading p {
+  margin-top: 0.45em;
+  color: var(--muted-foreground);
+  font-size: clamp(0.86rem, 1.35vw, 1.65rem);
+  font-weight: 510;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.board-clock {
+  flex: none;
+  align-self: flex-start;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.board-clock time {
+  display: block;
+  --number-flow-mask-height: 0.18em;
+  margin-block: -0.12em;
+  font-size: clamp(1.65rem, 3.55vw, 4.4rem);
+  font-weight: 620;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.board-clock small {
+  font-size: 0.57em;
+  font-weight: 560;
+  letter-spacing: -0.025em;
+}
+
+.board-date {
+  display: block;
+  margin-top: 0.53em;
+  color: var(--muted-foreground);
+  font-size: clamp(0.72rem, 1.25vw, 1.5rem);
+  font-weight: 510;
+  line-height: 1.2;
+}
+
+.board {
+  min-width: 0;
+  padding-bottom: clamp(0.8rem, 1.6vh, 1.4rem);
+}
+
+.table-slot {
+  min-width: 0;
+  min-height: 0;
+}
+
+.table-frame {
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  outline: 1px solid var(--border);
+  outline-offset: -1px;
+}
+
+.services {
+  position: relative;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  background: var(--card);
+  color: var(--card-foreground);
+}
+
+.status-col {
+  width: 37%;
+}
+
+.boarding-col {
+  width: 13%;
+}
+
+.schedule-col {
+  width: 18%;
+}
+
+.services thead {
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+
+.services thead th {
+  border-bottom: 1px solid var(--border);
+  padding: clamp(0.63rem, 1.5vh, 1rem) var(--cell-gutter);
+  text-align: left;
+  font-size: clamp(0.77rem, 1.17vw, 1.45rem);
+  font-weight: 615;
+  letter-spacing: 0.035em;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.services thead .boarding-heading,
+.services thead .schedule-heading {
+  text-align: center;
+}
+
+.services thead .schedule-heading {
+  padding-inline: 0.4rem;
+}
+
+.services tbody tr {
+  height: clamp(4.45rem, calc((100vh - 13rem) / var(--service-count)), 9.75rem);
+}
+
+.services tbody tr + tr > * {
+  border-top: 1px solid var(--border);
+}
+
+.services tbody th,
+.services tbody td {
+  vertical-align: middle;
+}
+
+.service {
+  padding: 0.55rem var(--cell-gutter);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.service-name {
+  display: block;
+  font-size: clamp(1.5rem, 2.6vw, 3.65rem);
+  font-weight: 640;
+  letter-spacing: -0.037em;
+  line-height: 1.08;
+}
+
+.service-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.19em 0.65em;
+  margin-top: 0.22em;
+  font-size: clamp(1rem, 1.48vw, 2rem);
+  line-height: 1.16;
+}
+
+.service-qualifier {
+  font-size: 1.18em;
+  font-weight: 570;
+  letter-spacing: -0.02em;
+}
+
+.route-number {
+  color: var(--muted-foreground);
+  font-size: 0.8em;
+  font-weight: 475;
+}
+
+.status-cell {
+  padding: 0.55rem var(--cell-gutter);
+}
+
+[data-status="arrived"] {
+  background: color-mix(in oklab, var(--card), var(--arrived) 13%);
+}
+
+[data-status="arrived"] .vehicle-status {
+  color: var(--arrived);
+}
+
+[data-status="approaching"] .vehicle-status {
+  color: var(--approaching);
+}
+
+[data-status="unavailable"] .vehicle-status svg {
+  color: var(--warning);
+}
+
+.vehicle-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36em;
+  color: var(--muted-foreground);
+  font-size: clamp(1.15rem, 2.4vw, 3rem);
+  font-weight: 520;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+[data-status="arrived"] .vehicle-status,
+[data-status="approaching"] .vehicle-status {
+  font-weight: 670;
+}
+
+.vehicle-status svg {
+  flex: none;
+  width: 1em;
+  height: 1em;
+}
+
+.boarding-cell,
+.schedule-cell {
+  padding: 0.42rem 0.55rem;
+  text-align: center;
+}
+
+.boarding-point {
+  display: inline-grid;
+  min-inline-size: 1.4em;
+  min-block-size: 1.4em;
+  place-items: center;
+  border: 1px solid var(--border);
+  padding: 0.05em 0.19em;
+  background: var(--muted);
+  background: color-mix(in oklab, var(--muted), var(--boarding-color, var(--muted)) 20%);
+  box-shadow: inset 0 -0.14em var(--boarding-color, transparent);
+  font-size: clamp(1.45rem, 2.85vw, 3.7rem);
+  font-weight: 640;
+  line-height: 1.03;
+  overflow-wrap: anywhere;
+}
+
+.schedule-cell {
+  font-size: clamp(1.06rem, 2.06vw, 2.9rem);
+  font-weight: 560;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.mobile-label {
+  display: none;
+}
+
+.board-footer {
+  padding-top: clamp(0.65rem, 1.55vh, 1.25rem);
+  color: var(--muted-foreground);
+  font-size: clamp(0.78rem, 1.05vw, 1.25rem);
+  font-weight: 475;
+}
+
+.footer-content,
+.footer-end {
+  display: flex;
+  align-items: center;
+  gap: 0.35em 1.2em;
+}
+
+.footer-content {
+  min-height: 2.2em;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding-top: 0.5rem;
+}
+
+.footer-content output[data-warning="true"] {
+  color: var(--warning);
+  font-weight: 560;
+}
+
+.footer-end {
+  margin-left: auto;
+}
+
+.board-notice,
+.board-loading {
+  min-height: 3.2rem;
+  align-content: center;
+  font-size: 1.15rem;
+}
+
+.board-loading {
+  display: block;
+  padding-inline: var(--cell-gutter);
+}
+
+@media (min-width: 58rem) and (min-height: 32rem) {
+  .board-shell {
+    display: grid;
+    height: 100vh;
+    height: 100dvh;
+    grid-template-rows: auto minmax(0, 1fr);
+    overflow: hidden;
+  }
+
+  .board {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-items: start;
+  }
+
+  .table-slot {
+    height: 100%;
+    container-type: size;
+  }
+
+  .services {
+    height: min(100cqh, calc(var(--service-count) * max(11rem, 20cqh)));
+  }
+
+  .services tbody tr {
+    height: calc(100% / var(--service-count));
+  }
+
+  .service {
+    height: clamp(4rem, 10vh, 8rem);
+  }
+
+  .table-frame {
+    max-height: 100%;
+  }
+
+  .services thead {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+  }
+}
+
+@media (max-width: 47rem) {
+  .board-header {
+    gap: 0.65rem;
+  }
+
+  .board-heading h1 {
+    font-size: clamp(1.55rem, 7vw, 2.45rem);
+  }
+
+  .board-heading p {
+    font-size: 0.79rem;
+  }
+
+  .board-clock time {
+    font-size: clamp(1.5rem, 6.8vw, 2.2rem);
+  }
+
+  .board-date {
+    max-width: 14ch;
+    margin-left: auto;
+  }
+
+  .services,
+  .services tbody {
+    display: block;
+  }
+
+  .services colgroup {
+    display: none;
+  }
+
+  .services thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .services tbody tr {
+    display: grid;
+    min-height: 5.8rem;
+    height: auto;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: 0.5rem 0.65rem;
+    padding: 0.7rem 0.55rem;
+  }
+
+  .services[data-details="true"] tbody tr {
+    grid-template-columns: minmax(0, 1fr) minmax(4rem, 26%);
+  }
+
+  .services tbody tr + tr {
+    border-top: 1px solid var(--border);
+  }
+
+  .services tbody tr + tr > * {
+    border-top: 0;
+  }
+
+  .service {
+    grid-area: 1 / 1;
+    padding: 0;
+  }
+
+  .service-name {
+    font-size: clamp(1.1rem, 5.1vw, 1.8rem);
+  }
+
+  .service-details {
+    font-size: 0.88rem;
+  }
+
+  .status-cell {
+    grid-area: 2 / 1;
+    padding: 0;
+  }
+
+  .vehicle-status {
+    font-size: clamp(1.05rem, 4.2vw, 1.4rem);
+  }
+
+  .boarding-cell {
+    grid-area: 1 / 2;
+  }
+
+  .boarding-cell:last-child {
+    grid-row: 1 / span 2;
+    justify-self: end;
+    justify-items: center;
+  }
+
+  .boarding-point {
+    font-size: 1.65rem;
+  }
+
+  .schedule-cell {
+    grid-area: 2 / 2;
+    font-size: 0.93rem;
+  }
+
+  .boarding-cell,
+  .schedule-cell {
+    display: grid;
+    justify-items: end;
+    gap: 0.14rem;
+    padding: 0;
+    white-space: normal;
+  }
+
+  .boarding-cell:empty,
+  .schedule-cell:empty {
+    display: none;
+  }
+
+  .mobile-label {
+    display: block;
+    color: var(--muted-foreground);
+    font-size: 0.64rem;
+    font-weight: 560;
+    letter-spacing: normal;
+    line-height: 1.13;
+  }
+}

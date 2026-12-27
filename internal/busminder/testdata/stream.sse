@@ -1,0 +1,11 @@
+data: initialized
+
+data: {"C":"fixture","S":1,"M":[]}
+
+data: {}
+
+data: {"C":"fixture,1","M":[{"H":"BroadcastHub","M":"gps","A":["{\"TripId\":101,\"BusId\":201,\"Route\":\"_abiHo~iMo}@?\",\"GTS\":1704067200000,\"LSID\":301,\"LSDT\":1704067190000}"]}]}
+
+data: {"C":"fixture,2","M":[{"H":"BroadcastHub","M":"end","A":["{\"TripId\":101,\"BusId\":201}"]}]}
+
+: end of fixture
