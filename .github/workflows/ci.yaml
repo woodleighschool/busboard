@@ -41,7 +41,7 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
 
-      - name: Filter changes
+      - name: Filter Changes
         id: filter
         if: github.event_name != 'workflow_dispatch'
         uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
@@ -66,12 +66,12 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Set up mise
+      - name: Setup Mise
         uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
         with:
           install: false
 
-      - name: Check tool lock
+      - name: Check Tool Lock
         run: mise lock --check --platform linux-x64,macos-arm64
 
   backend:
@@ -86,19 +86,19 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Set up mise
+      - name: Setup Mise
         uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
         with:
           install_args: --locked go golangci-lint arbitre go:golang.org/x/vuln/cmd/govulncheck
 
-      - name: Resolve Go cache
+      - name: Go Cache Paths
         id: go-cache
         run: |
           echo "build=$(go env GOCACHE)" >> "$GITHUB_OUTPUT"
           echo "modules=$(go env GOMODCACHE)" >> "$GITHUB_OUTPUT"
           echo "version=$(go env GOVERSION)" >> "$GITHUB_OUTPUT"
 
-      - name: Cache Go modules and build
+      - name: Cache Go
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
@@ -113,22 +113,22 @@ jobs:
           path: ~/.cache/golangci-lint
           key: ${{ runner.os }}-${{ runner.arch }}-golangci-lint-${{ hashFiles('go.sum', '.golangci.yml', 'mise.lock') }}
 
-      - name: Check Go formatting
+      - name: Check Go Formatting
         run: mise run go-fmt-check
 
-      - name: Check Go module tidiness
+      - name: Check Go Modules
         run: mise run tidy-check
 
-      - name: Run Go lint
+      - name: Go Lint
         run: mise run go-lint
 
-      - name: Run Go tests
+      - name: Go Tests
         run: mise run test
 
       - name: Run govulncheck
         run: mise run vulncheck
 
-      - name: Lint workflows
+      - name: Lint Workflows
         env:
           GH_TOKEN: ${{ github.token }}
         run: arbitre --online --shellcheck= --format github .github/workflows/*.yaml
@@ -145,19 +145,19 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Set up mise
+      - name: Setup Mise
         uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
         with:
           install_args: --locked go node pnpm github:oxc-project/oxc
 
-      - name: Resolve Go cache
+      - name: Go Cache Paths
         id: go-cache
         run: |
           echo "build=$(go env GOCACHE)" >> "$GITHUB_OUTPUT"
           echo "modules=$(go env GOMODCACHE)" >> "$GITHUB_OUTPUT"
           echo "version=$(go env GOVERSION)" >> "$GITHUB_OUTPUT"
 
-      - name: Cache Go modules and build
+      - name: Cache Go
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
@@ -166,18 +166,18 @@ jobs:
           key: ${{ runner.os }}-${{ runner.arch }}-go-${{ steps.go-cache.outputs.version }}-${{ hashFiles('go.sum') }}
           restore-keys: ${{ runner.os }}-${{ runner.arch }}-go-
 
-      - name: Resolve pnpm store
+      - name: pnpm Store Path
         id: pnpm
         run: echo "path=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
 
-      - name: Cache pnpm store
+      - name: Cache pnpm Store
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ steps.pnpm.outputs.path }}
           key: ${{ runner.os }}-${{ runner.arch }}-pnpm-${{ hashFiles('web/pnpm-lock.yaml') }}
           restore-keys: ${{ runner.os }}-${{ runner.arch }}-pnpm-
 
-      - name: Check frontend and generated contracts
+      - name: Check Frontend
         run: mise run frontend-check
 
   status:
@@ -192,7 +192,7 @@ jobs:
     timeout-minutes: 5
     permissions: {}
     steps:
-      - name: Check results
+      - name: Check Results
         env:
           RESULTS: ${{ toJSON(needs) }}
         run: |

@@ -43,6 +43,7 @@ run = "go build -o busboard ./cmd/busboard"
 
 [tasks.frontend-check]
 depends = ["generate"]
+shell = "sh -ec"
 run = [
   { task = "//web:fmt-check" },
   "pnpm --dir web run lint",
@@ -89,6 +90,7 @@ run = [
 ]
 
 [tasks.go-fmt-check]
+shell = "sh -ec"
 run = '''
 unformatted=$(gofmt -l .) || exit 1
 test -z "$unformatted" || { printf '%s\n' "$unformatted"; exit 1; }

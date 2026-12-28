@@ -1,6 +1,6 @@
-# Busboard
+# busboard
 
-A live display for expected BusMinder services at a collection point.
+Busboard displays live arrivals and departures for BusMinder services at a collection point.
 
 Busboard shows **Arrived** when fresh GPS reports place a vehicle within 10 m of the same spot inside the collection area for at least 5 seconds. GPS cannot confirm whether boarding has started.
 

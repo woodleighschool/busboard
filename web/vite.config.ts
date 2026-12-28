@@ -3,7 +3,13 @@ import path from "node:path";
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import react from "@vitejs/plugin-react";
-import { defineConfig } from "vite";
+import { defineConfig, loadEnv } from "vite";
+
+const env = loadEnv("development", path.resolve(import.meta.dirname, ".."), [
+  "BUSBOARD_LISTEN",
+  "VITE_PORT",
+]);
+const listen = (env.BUSBOARD_LISTEN || ":8080").replace(/^:/, "127.0.0.1:");
 
 export default defineConfig({
   build: {
@@ -17,10 +23,10 @@ export default defineConfig({
     },
   },
   server: {
-    port: 5173,
+    port: Number(env.VITE_PORT || 5173),
     strictPort: true,
     proxy: {
-      "/api": process.env.BUSBOARD_DEV_API ?? "http://127.0.0.1:8080",
+      "/api": process.env.BUSBOARD_DEV_API ?? `http://${listen}`,
     },
   },
 });
