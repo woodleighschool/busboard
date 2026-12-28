@@ -4,6 +4,7 @@
     "internalPattern": ["@components/", "@lib/"],
   },
   "ignorePatterns": [
+    ".mise.toml",
     "dist/**",
     "pnpm-lock.yaml",
     "openapi.yaml",
